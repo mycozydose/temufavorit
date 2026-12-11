@@ -1,140 +1,87 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Temukan pilihan produk menarik dan rekomendasi belanja. Cek produk favorit melalui tautan yang tersedia.">
-  <meta name="theme-color" content="#ee4d2d">
-  <title>TemuFavorit | Pilihan Belanja</title>
-  <style>
-    :root{--orange:#ee4d2d;--ink:#202124;--muted:#697386;--bg:#fff8f5;--line:#f0e5e0;--card:#fff}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1080px,calc(100% - 32px));margin:auto}
-    header{background:linear-gradient(135deg,#fff 0%,#fff0e9 100%);border-bottom:1px solid var(--line)}
-    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{font-size:20px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--orange)}
-    .navtag{font-size:12px;font-weight:700;color:#a53b27;background:#ffe4da;padding:8px 12px;border-radius:99px}
-    .hero{padding:54px 0 42px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
-    .eyebrow{color:var(--orange);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-    h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-2px;margin:12px 0 16px}
-    .hero p{color:var(--muted);font-size:16px;line-height:1.7;max-width:570px;margin:0}
-    .hero-art{min-height:220px;border-radius:28px;background:linear-gradient(140deg,#ffded1,#fff0d8);display:grid;place-items:center;position:relative;overflow:hidden}
-    .hero-art .emoji{font-size:100px;filter:drop-shadow(0 12px 12px #b75d3b30)}
-    .bubble{position:absolute;background:white;border:1px solid #ffffffa8;border-radius:16px;padding:10px 14px;font-size:12px;font-weight:800;box-shadow:0 8px 25px #8e4c3215}
-    .b1{top:22px;left:18px}.b2{right:18px;bottom:24px}
-    .searchrow{display:flex;gap:10px;margin:0 0 24px}
-    .search{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;font:inherit;outline:none}
-    .search:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ee4d2d18}
-    .sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 16px}
-    h2{font-size:23px;letter-spacing:-.6px;margin:0}.sub{font-size:13px;color:var(--muted);margin-top:5px}
-    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
-    .chip{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:99px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-    .chip.active,.chip:hover{background:var(--orange);border-color:var(--orange);color:white}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .product{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 5px 18px #45231508;display:flex;flex-direction:column;min-width:0}
-    .photo{height:150px;border-radius:14px;background:linear-gradient(135deg,#fff0e8,#f8f2ee);display:grid;place-items:center;font-size:56px;overflow:hidden}
-    .photo img{width:100%;height:100%;object-fit:cover}
-    .category{font-size:11px;color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-top:14px}
-    .product h3{font-size:16px;line-height:1.35;margin:6px 0;color:var(--ink)}
-    .desc{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 14px;flex:1}
-    .price{font-size:14px;font-weight:850;margin:0 0 12px}
-    .buy{display:block;text-align:center;background:var(--orange);color:white;font-weight:800;font-size:13px;padding:12px;border-radius:12px}
-    .buy:hover{background:#d94124}.buy.disabled{background:#d9d9d9;color:#666;cursor:not-allowed}
-    .empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:16px}
-    .disclosure{margin:34px 0 24px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;color:#6d625e;font-size:12px;line-height:1.65}
-    footer{padding:22px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-    .footrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:38px 0 28px}.hero-art{min-height:170px}.hero-art .emoji{font-size:76px}.grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:480px){.wrap{width:min(100% - 24px,1080px)}nav{height:62px}.brand{font-size:18px}.navtag{font-size:10px}.grid{gap:10px}.product{padding:10px;border-radius:16px}.photo{height:116px;font-size:44px}.product h3{font-size:14px}.desc{font-size:12px}.buy{font-size:12px;padding:11px}.sectionhead{align-items:start;flex-direction:column}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Temukan rekomendasi produk pilihan dan cek harga terbaru melalui Shopee.">
+<meta name="theme-color" content="#ee4d2d">
+<title>TemuFavorit | Pilihan Belanja</title>
+<style>
+:root{--orange:#ee4d2d;--ink:#202124;--muted:#697386;--bg:#fff8f5;--line:#f0e5e0}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{width:min(1080px,calc(100% - 32px));margin:auto}header{background:linear-gradient(135deg,#fff,#fff0e9);border-bottom:1px solid var(--line)}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:20px;font-weight:850;letter-spacing:-.7px;text-decoration:none;color:var(--ink)}.brand span{color:var(--orange)}
+.navtag{font-size:12px;font-weight:700;color:#a53b27;background:#ffe4da;padding:8px 12px;border-radius:99px}
+.hero{padding:54px 0 42px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}.eyebrow{color:var(--orange);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-2px;margin:12px 0 16px}.hero p{color:var(--muted);font-size:16px;line-height:1.7;max-width:570px;margin:0}
+.hero-art{min-height:220px;border-radius:28px;background:linear-gradient(140deg,#ffded1,#fff0d8);display:grid;place-items:center;position:relative;overflow:hidden}.hero-art .emoji{font-size:100px}
+.bubble{position:absolute;background:white;border:1px solid #ffffffa8;border-radius:16px;padding:10px 14px;font-size:12px;font-weight:800;box-shadow:0 8px 25px #8e4c3215}.b1{top:22px;left:18px}.b2{right:18px;bottom:24px}
+main{padding:28px 0}.sectionhead{margin:10px 0 16px}h2{font-size:23px;letter-spacing:-.6px;margin:0}.sub{font-size:13px;color:var(--muted);margin-top:5px}
+.search{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;font:inherit;outline:none;margin-bottom:16px}.search:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ee4d2d18}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.chip{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:99px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.chip.active,.chip:hover{background:var(--orange);border-color:var(--orange);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.product{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 5px 18px #45231508;display:flex;flex-direction:column;min-width:0}
+.photo{height:170px;border-radius:14px;background:linear-gradient(135deg,#fff0e8,#f8f2ee);display:grid;place-items:center;overflow:hidden;font-size:52px}.photo img{width:100%;height:100%;object-fit:cover}
+.category{font-size:11px;color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-top:14px}.product h3{font-size:16px;line-height:1.35;margin:6px 0}.desc{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 14px;flex:1}.price{font-size:14px;font-weight:850;margin:0 0 12px}
+.buy{display:block;text-align:center;background:var(--orange);color:white;font-weight:800;font-size:13px;padding:12px;border-radius:12px;text-decoration:none}.buy:hover{background:#d94124}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:16px}
+.disclosure{margin:34px 0 24px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;color:#6d625e;font-size:12px;line-height:1.65}
+footer{padding:22px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.footrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:38px 0 28px}.hero-art{min-height:170px}.hero-art .emoji{font-size:76px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.wrap{width:calc(100% - 24px)}nav{height:62px}.brand{font-size:18px}.navtag{font-size:10px}.grid{gap:10px}.product{padding:10px;border-radius:16px}.photo{height:125px}.product h3{font-size:14px}.desc{font-size:12px}.buy{font-size:12px;padding:11px}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <nav>
-        <a class="brand" href="#"><span>♥</span> TemuFavorit</a>
-        <span class="navtag">KURASI PRODUK PILIHAN</span>
-      </nav>
-      <section class="hero">
-        <div>
-          <div class="eyebrow">Belanja lebih praktis</div>
-          <h1>Temukan barang menarik, dalam satu tempat.</h1>
-          <p>Kumpulan rekomendasi produk pilihan untuk kebutuhan sehari-hari. Lihat detail dan cek harga terbaru melalui tombol produk.</p>
-        </div>
-        <div class="hero-art" aria-label="Ilustrasi belanja">
-          <span class="bubble b1">Pilihan favorit ✨</span>
-          <span class="emoji">🛍️</span>
-          <span class="bubble b2">Temukan produkmu</span>
-        </div>
-      </section>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <div class="sectionhead">
-      <div><h2>Jelajahi produk</h2><div class="sub">Cari rekomendasi berdasarkan nama atau kategori.</div></div>
-    </div>
-    <div class="searchrow">
-      <input id="search" class="search" type="search" placeholder="Cari produk..." aria-label="Cari produk">
-    </div>
-    <div class="filters" id="filters"></div>
-    <div class="grid" id="products"></div>
-
-    <div class="disclosure">
-      <strong>Transparansi:</strong> Beberapa tautan pada halaman ini merupakan tautan affiliate. Jika kamu membeli melalui tautan tersebut, pemilik halaman berpotensi menerima komisi sesuai ketentuan program affiliate, tanpa biaya tambahan bagi pembeli.
-    </div>
-  </main>
-  <footer><div class="wrap footrow"><span>© <span id="year"></span> TemuFavorit. Hak cipta dilindungi.</span><span>Harga dan ketersediaan mengikuti toko tujuan.</span></div></footer>
-
-  <script>
-    /*
-      CARA MENGGANTI PRODUK:
-      1. Ubah data di dalam daftar PRODUCTS.
-      2. Isi link dengan URL affiliate Shopee milik Anda.
-      3. Isi image dengan URL foto produk (opsional). Jika kosong, emoji akan tampil.
-      4. Simpan file lalu unggah ulang ke layanan hosting.
-    */
-    const PRODUCTS = [
-      {name:"Rekomendasi Peralatan Rumah", category:"Rumah", price:"Cek harga di Shopee", description:"Temukan perlengkapan rumah yang praktis untuk aktivitas sehari-hari.", emoji:"🏠", image:"", link:"",},
-      {name:"Pilihan Fashion Favorit", category:"Fashion", price:"Cek harga di Shopee", description:"Ide produk fashion untuk melengkapi gaya harian.", emoji:"👕", image:"", link:"",},
-      {name:"Perawatan dan Kecantikan", category:"Kecantikan", price:"Cek harga di Shopee", description:"Lihat pilihan produk perawatan dan kecantikan.", emoji:"🧴", image:"", link:"",},
-      {name:"Aksesori Gadget", category:"Elektronik", price:"Cek harga di Shopee", description:"Temukan aksesori pendukung untuk perangkat favoritmu.", emoji:"🎧", image:"", link:"",},
-      {name:"Perlengkapan Dapur", category:"Rumah", price:"Cek harga di Shopee", description:"Inspirasi perlengkapan dapur yang membantu pekerjaan rumah.", emoji:"🍳", image:"", link:"",},
-      {name:"Produk Menarik Minggu Ini", category:"Pilihan", price:"Cek harga di Shopee", description:"Kumpulan produk yang bisa kamu cek lebih lanjut.", emoji:"⭐", image:"", link:"",}
-    ];
-
-    const categories = ["Semua", ...new Set(PRODUCTS.map(p => p.category))];
-    let active = "Semua";
-    const filters = document.getElementById("filters");
-    const container = document.getElementById("products");
-    const search = document.getElementById("search");
-
-    function renderFilters(){
-      filters.innerHTML = categories.map(c => `<button class="chip ${c===active?"active":""}" type="button" data-category="${c}">${c}</button>`).join("");
-      filters.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => { active=btn.dataset.category; renderFilters(); renderProducts(); }));
-    }
-    function renderProducts(){
-      const q = search.value.trim().toLowerCase();
-      const items = PRODUCTS.filter(p => (active==="Semua" || p.category===active) && (p.name+" "+p.description+" "+p.category).toLowerCase().includes(q));
-      if(!items.length){container.innerHTML='<div class="empty">Produk tidak ditemukan. Coba kata kunci lain.</div>';return;}
-      container.innerHTML = items.map(p => {
-        const hasLink = /^https?:\\/\\//i.test(p.link);
-        const photo = p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : p.emoji;
-        return `<article class="product">
-          <div class="photo">${photo}</div>
-          <div class="category">${p.category}</div>
-          <h3>${p.name}</h3>
-          <p class="desc">${p.description}</p>
-          <p class="price">${p.price}</p>
-          ${hasLink ? `<a class="buy" href="${p.link}" target="_blank" rel="nofollow sponsored noopener">Lihat di Shopee ↗</a>` : `<span class="buy disabled">Link segera ditambahkan</span>`}
-        </article>`;
-      }).join("");
-    }
-    search.addEventListener("input", renderProducts);
-    document.getElementById("year").textContent = new Date().getFullYear();
-    renderFilters(); renderProducts();
-  </script>
-</body>
-</html>
+<header><div class="wrap">
+<nav><a class="brand" href="#"><span>♥</span> TemuFavorit</a><span class="navtag">KURASI PRODUK PILIHAN</span></nav>
+<section class="hero">
+<div><div class="eyebrow">Belanja lebih praktis</div><h1>Temukan barang menarik, dalam satu tempat.</h1>
+<p>Kumpulan rekomendasi produk pilihan untuk kebutuhan sehari-hari. Lihat detail dan cek harga terbaru melalui tombol produk.</p></div>
+<div class="hero-art"><span class="bubble b1">Pilihan favorit ✨</span><span class="emoji">🛍️</span><span class="bubble b2">Temukan produkmu</span></div>
+</section></div></header>
+<main class="wrap">
+<div class="sectionhead"><h2>Jelajahi produk</h2><div class="sub">Cari rekomendasi berdasarkan nama atau kategori.</div></div>
+<input id="search" class="search" type="search" placeholder="Cari produk..." aria-label="Cari produk">
+<div class="filters" id="filters"></div><div class="grid" id="products"><div class="empty">Memuat produk...</div></div>
+<div class="disclosure"><strong>Transparansi:</strong> Beberapa tautan pada halaman ini merupakan tautan affiliate. Jika kamu membeli melalui tautan tersebut, pemilik halaman berpotensi menerima komisi sesuai ketentuan program affiliate, tanpa biaya tambahan bagi pembeli.</div>
+</main>
+<footer><div class="wrap footrow"><span>© <span id="year"></span> TemuFavorit.</span><span>Harga dan ketersediaan mengikuti toko tujuan.</span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const productsEl=document.getElementById('products'), filtersEl=document.getElementById('filters'), searchEl=document.getElementById('search');
+document.getElementById('year').textContent=new Date().getFullYear();
+let allProducts=[], activeCategory='Semua';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function validUrl(url){try{const u=new URL(url);return u.protocol==='https:'||u.protocol==='http:'}catch{return false}}
+function render(){
+ const q=searchEl.value.trim().toLowerCase();
+ const categories=['Semua',...new Set(allProducts.map(p=>p.category).filter(Boolean))];
+ filtersEl.innerHTML='';
+ categories.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===activeCategory?' active':'');b.textContent=c;b.type='button';b.onclick=()=>{activeCategory=c;render()};filtersEl.appendChild(b)});
+ const items=allProducts.filter(p=>(activeCategory==='Semua'||p.category===activeCategory)&&`${p.name} ${p.description||''} ${p.category||''}`.toLowerCase().includes(q));
+ productsEl.innerHTML='';
+ if(!items.length){productsEl.innerHTML='<div class="empty">Belum ada produk. Silakan cek kembali nanti.</div>';return}
+ items.forEach(p=>{
+  const card=document.createElement('article');card.className='product';
+  const photo=document.createElement('div');photo.className='photo';
+  if(p.image_url&&validUrl(p.image_url)){const img=document.createElement('img');img.src=p.image_url;img.alt=p.name;img.loading='lazy';photo.appendChild(img)}else photo.textContent='🛍️';
+  const cat=document.createElement('div');cat.className='category';cat.textContent=p.category||'Pilihan';
+  const name=document.createElement('h3');name.textContent=p.name;
+  const desc=document.createElement('p');desc.className='desc';desc.textContent=p.description||'Lihat detail produk melalui Shopee.';
+  const price=document.createElement('p');price.className='price';price.textContent=p.price||'Cek harga di Shopee';
+  card.append(photo,cat,name,desc,price);
+  if(validUrl(p.affiliate_url)){const a=document.createElement('a');a.className='buy';a.href=p.affiliate_url;a.target='_blank';a.rel='nofollow sponsored noopener';a.textContent='Lihat di Shopee ↗';card.appendChild(a)}
+  productsEl.appendChild(card);
+ });
+}
+async function loadProducts(){
+ if(!window.TEMU_CONFIG?.SUPABASE_URL||!window.TEMU_CONFIG?.SUPABASE_ANON_KEY||window.TEMU_CONFIG.SUPABASE_URL.includes('GANTI_')){
+  productsEl.innerHTML='<div class="empty">Database belum dihubungkan. Lanjutkan pengaturan Supabase sesuai petunjuk.</div>';return;
+ }
+ const {createClient}=supabase;const db=createClient(TEMU_CONFIG.SUPABASE_URL,TEMU_CONFIG.SUPABASE_ANON_KEY);
+ const {data,error}=await db.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});
+ if(error){productsEl.innerHTML='<div class="empty">Produk belum dapat dimuat. Periksa pengaturan database.</div>';return}
+ allProducts=data||[];render();
+}
+searchEl.addEventListener('input',render);loadProducts();
+</script>
+</body></html>

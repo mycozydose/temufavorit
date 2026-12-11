@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin TemuFavorit</title><meta name="theme-color" content="#ee4d2d">
+<style>
+:root{--o:#ee4d2d;--ink:#202124;--muted:#697386;--line:#eee2dc;--bg:#fff8f5}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.wrap{width:min(900px,calc(100% - 28px));margin:32px auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{font-size:22px;font-weight:850}.brand span{color:var(--o)}a{color:var(--o)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 5px 20px #45231508}
+h1{font-size:25px;margin:0 0 6px}h2{font-size:19px;margin:0 0 16px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:750;margin:13px 0 6px}
+input,textarea,select{width:100%;border:1px solid #ddd;border-radius:10px;padding:12px;font:inherit;background:#fff}
+textarea{min-height:78px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer}
+.primary{background:var(--o);color:white}.secondary{background:#f2f2f2;color:#333}.danger{background:#fff0ed;color:#b52e1b}.small{padding:8px 10px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.hidden{display:none!important}
+.msg{padding:11px 13px;border-radius:10px;background:#f4f7ff;color:#294c8a;font-size:13px;margin:12px 0}
+.item{border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;gap:12px;align-items:center;margin-top:10px}
+.thumb{width:66px;height:66px;border-radius:9px;object-fit:cover;background:#fff0e8}.iteminfo{flex:1;min-width:0}.iteminfo strong{display:block;overflow-wrap:anywhere}.iteminfo small{color:var(--muted)}
+.check{display:flex;align-items:center;gap:8px}.check input{width:auto}
+@media(max-width:600px){.row{grid-template-columns:1fr}.panel{padding:16px}.item{align-items:flex-start}.thumb{width:54px;height:54px}}
+</style></head><body><div class="wrap">
+<div class="top"><div class="brand"><span>♥</span> TemuFavorit <div class="muted">Panel Admin</div></div><a href="./">Lihat website ↗</a></div>
+<div id="setupWarning" class="panel hidden"><h2>Pengaturan database belum selesai</h2><p class="muted">Lengkapi file config.js dan jalankan SQL sesuai PETUNJUK-ADMIN.txt. Setelah itu muat ulang halaman ini.</p></div>
+<section id="loginPanel" class="panel"><h1>Login Admin</h1><p class="muted">Masuk menggunakan email dan password admin yang dibuat di Supabase.</p>
+<label>Email admin</label><input id="email" type="email" autocomplete="username" placeholder="email@contoh.com">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password admin">
+<div class="actions"><button id="loginBtn" class="primary">Masuk</button></div><div id="loginMsg" class="msg hidden"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="top"><div><h1>Kelola Produk</h1><p class="muted">Tambah produk baru atau ubah katalog yang sudah tampil di website.</p></div><button id="logoutBtn" class="secondary">Keluar</button></div>
+<h2 id="formTitle">Tambah Produk</h2><form id="productForm">
+<input id="productId" type="hidden">
+<label>Nama produk *</label><input id="name" required maxlength="120" placeholder="Contoh: Kipas Angin Mini Portable">
+<div class="row"><div><label>Kategori *</label><input id="category" required maxlength="40" placeholder="Elektronik"></div><div><label>Harga / teks harga</label><input id="price" maxlength="60" placeholder="Rp29.900 atau Cek harga di Shopee"></div></div>
+<label>Deskripsi singkat</label><textarea id="description" maxlength="250" placeholder="Deskripsi singkat produk..."></textarea>
+<label>Foto produk</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+<p class="muted">Unggah foto yang boleh kamu gunakan. Format JPG, PNG, atau WebP, maksimal 5 MB.</p>
+<label>Link Affiliate Shopee *</label><input id="affiliate" type="url" required placeholder="https://...">
+<label class="check"><input id="active" type="checkbox" checked> Tampilkan produk di website</label>
+<div class="actions"><button class="primary" type="submit" id="saveBtn">Simpan Produk</button><button class="secondary hidden" type="button" id="cancelBtn">Batal edit</button></div>
+<div id="formMsg" class="msg hidden"></div></form></div>
+<div class="panel"><h2>Daftar Produk</h2><div id="productList" class="muted">Memuat daftar produk...</div></div>
+</section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);let db=null,editingImage=null;
+function msg(id,text){$(id).textContent=text;$(id).classList.remove('hidden')}
+function configReady(){return window.TEMU_CONFIG?.SUPABASE_URL&&!TEMU_CONFIG.SUPABASE_URL.includes('GANTI_')&&TEMU_CONFIG?.SUPABASE_ANON_KEY&&!TEMU_CONFIG.SUPABASE_ANON_KEY.includes('GANTI_')}
+function safeUrl(s){try{let u=new URL(s);return ['https:','http:'].includes(u.protocol)}catch{return false}}
+function resetForm(){$('productForm').reset();$('productId').value='';$('active').checked=true;editingImage=null;$('formTitle').textContent='Tambah Produk';$('saveBtn').textContent='Simpan Produk';$('cancelBtn').classList.add('hidden');$('formMsg').classList.add('hidden')}
+async function showProducts(){
+ const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
+ if(error){$('productList').textContent='Gagal memuat produk. Periksa kebijakan database.';return}
+ $('productList').innerHTML='';
+ if(!data?.length){$('productList').textContent='Belum ada produk. Tambahkan produk pertama melalui formulir di atas.';return}
+ data.forEach(p=>{
+  const item=document.createElement('div');item.className='item';
+  const img=document.createElement('img');img.className='thumb';img.src=p.image_url||'';img.alt='';
+  const info=document.createElement('div');info.className='iteminfo';
+  const strong=document.createElement('strong');strong.textContent=p.name;
+  const small=document.createElement('small');small.textContent=`${p.category} • ${p.price||'Harga belum diisi'} • ${p.is_active?'Tampil':'Disembunyikan'}`;
+  info.append(strong,small);const edit=document.createElement('button');edit.className='secondary small';edit.textContent='Edit';edit.onclick=()=>editProduct(p);
+  const del=document.createElement('button');del.className='danger small';del.textContent='Hapus';del.onclick=()=>deleteProduct(p);
+  item.append(img,info,edit,del);$('productList').append(item);
+ });
+}
+function editProduct(p){$('productId').value=p.id;$('name').value=p.name;$('category').value=p.category;$('price').value=p.price||'';$('description').value=p.description||'';$('affiliate').value=p.affiliate_url;$('active').checked=p.is_active;editingImage=p.image_url||null;$('formTitle').textContent='Edit Produk';$('saveBtn').textContent='Simpan Perubahan';$('cancelBtn').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+async function deleteProduct(p){if(!confirm(`Hapus produk "${p.name}"?`))return;const {error}=await db.from('products').delete().eq('id',p.id);if(error){alert('Gagal menghapus produk.');return}await showProducts()}
+$('loginBtn').onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg('loginMsg','Login gagal. Periksa email dan password admin.');return}await checkSession()};
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden')};
+$('cancelBtn').onclick=resetForm;
+$('productForm').onsubmit=async e=>{
+ e.preventDefault();$('saveBtn').disabled=true;$('saveBtn').textContent='Menyimpan...';
+ try{
+  const id=$('productId').value, file=$('image').files[0];let imageUrl=editingImage;
+  if(file){
+   if(file.size>5*1024*1024)throw Error('Ukuran foto maksimal 5 MB.');
+   if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Format foto harus JPG, PNG, atau WebP.');
+   const ext=file.name.split('.').pop().toLowerCase(),path=`${crypto.randomUUID()}.${ext}`;
+   const {error:upErr}=await db.storage.from('product-images').upload(path,file,{upsert:false,contentType:file.type});
+   if(upErr)throw upErr;
+   const {data}=db.storage.from('product-images').getPublicUrl(path);imageUrl=data.publicUrl;
+  }
+  const payload={name:$('name').value.trim(),category:$('category').value.trim(),price:$('price').value.trim(),description:$('description').value.trim(),image_url:imageUrl,affiliate_url:$('affiliate').value.trim(),is_active:$('active').checked};
+  if(!safeUrl(payload.affiliate_url))throw Error('Masukkan link affiliate yang valid (diawali http:// atau https://).');
+  const result=id?await db.from('products').update(payload).eq('id',id):await db.from('products').insert(payload);
+  if(result.error)throw result.error;
+  msg('formMsg',id?'Produk berhasil diperbarui.':'Produk berhasil ditambahkan.');resetForm();await showProducts();
+ }catch(err){msg('formMsg',err.message||'Terjadi kesalahan saat menyimpan produk.')}
+ finally{$('saveBtn').disabled=false;$('saveBtn').textContent=$('productId').value?'Simpan Perubahan':'Simpan Produk'}
+};
+async function checkSession(){const {data}=await db.auth.getSession();const logged=!!data.session;$('loginPanel').classList.toggle('hidden',logged);$('dashboard').classList.toggle('hidden',!logged);if(logged)await showProducts()}
+if(!configReady()){$('setupWarning').classList.remove('hidden');$('loginBtn').disabled=true;$('loginBtn').textContent='Selesaikan pengaturan dahulu'}
+else{db=supabase.createClient(TEMU_CONFIG.SUPABASE_URL,TEMU_CONFIG.SUPABASE_ANON_KEY);checkSession();db.auth.onAuthStateChange(()=>checkSession())}
+</script></body></html>
